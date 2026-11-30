@@ -1127,9 +1127,9 @@ rồi nắm tay nhau đi qua năm tháng.</p>
     if (lt) { lt.src = R(biaSrc(d, true)); lt.style.objectPosition = d.bia_pos || ''; }
   }
   function renderTen(d){
-    document.title = d.ten_cd + ' & ' + d.ten_cr + ' — Thiệp cưới';
-    $('coverImg').alt = d.ten_cd + ' và ' + d.ten_cr;
-    $('names').innerHTML = esc(d.ten_cd) + ' <span class="amp">&amp;</span> ' + esc(d.ten_cr);
+    document.title = hai(d)[0] + ' & ' + hai(d)[1] + ' — Thiệp cưới';
+    $('coverImg').alt = hai(d)[0] + ' và ' + hai(d)[1];
+    $('names').innerHTML = esc(hai(d)[0]) + ' <span class="amp">&amp;</span> ' + esc(hai(d)[1]);
     $('crName').textContent = d.ten_cr; $('crName2').textContent = d.ten_cr;
     $('cdName').textContent = d.ten_cd; $('cdName2').textContent = d.ten_cd;
     $('mono').innerHTML = esc(initial(d.ten_cr)) + '<i>&amp;</i>' + esc(initial(d.ten_cd));
@@ -1198,7 +1198,7 @@ rồi nắm tay nhau đi qua năm tháng.</p>
   function envelope(d){
     var e = document.createElement('div'); e.className = 'env'; e.id = 'env';
     e.innerHTML = '<p class="k">We\'re getting married!</p>' +
-      '<h2 class="n">' + esc(d.ten_cd) + ' &amp; ' + esc(d.ten_cr) + '</h2>' +
+      '<h2 class="n">' + esc(hai(d)[0]) + ' &amp; ' + esc(hai(d)[1]) + '</h2>' +
       '<button class="box" type="button" aria-label="Mở thiệp"><span class="back"></span><span class="letter"><img alt="" src="' + R(biaSrc(d, true)) + '"></span><span class="front"></span><span class="flap"></span><span class="seal">' + esc(initial(d.ten_cr)) + '&amp;' + esc(initial(d.ten_cd)) + '</span></button>' +
       '<p class="tap">Chạm để mở thiệp</p>';
     document.body.appendChild(e); document.body.classList.add('env-lock');
@@ -1221,7 +1221,7 @@ rồi nắm tay nhau đi qua năm tháng.</p>
     $('cd-m').textContent = pad(Math.floor(s%3600/60)); $('cd-s').textContent = pad(s%60);
   }
   function renderNgay(d){
-    var dt = ymd(d.ngay_cuoi), full = d.ten_cd + ' & ' + d.ten_cr;
+    var dt = ymd(d.ngay_cuoi), full = hai(d)[0] + ' & ' + hai(d)[1];
     $('dateLine').textContent = dt ? (dt.y + ' 丨 ' + pad(dt.d) + '.' + pad(dt.m) + (d.gio_dem_nguoc ? (' 丨 ' + d.gio_dem_nguoc) : '')) : '';
     if (dt) document.querySelector('.cal-wrap').setAttribute('data-year', dt.y);
     if (dt) {
@@ -1319,7 +1319,7 @@ rồi nắm tay nhau đi qua năm tháng.</p>
       var stk = String(d.vietqr_stk).replace(/\s+/g, '');
       var q = [];
       if (d.vietqr_ten) q.push('accountName=' + encodeURIComponent(d.vietqr_ten));
-      if (ENC) q.push('addInfo=' + encodeURIComponent(khongDau('Mung cuoi ' + d.ten_cd + ' ' + d.ten_cr).replace(/[^A-Za-z0-9 ]/g, '').slice(0, 50)));
+      if (ENC) q.push('addInfo=' + encodeURIComponent(khongDau('Mung cuoi ' + hai(d)[0] + ' ' + hai(d)[1]).replace(/[^A-Za-z0-9 ]/g, '').slice(0, 50)));
       $('qrImg').src = window.__QR_SVG__ ? window.__QR_SVG__ :
         'https://img.vietqr.io/image/' + encodeURIComponent(String(d.vietqr_bank).trim()) + '-' + encodeURIComponent(stk) + '-compact2.png' + (q.length ? '?' + q.join('&') : '');
       $('bankName').textContent = d.vietqr_bank; $('stk').textContent = d.vietqr_stk; $('owner').textContent = d.vietqr_ten || '';
@@ -1351,6 +1351,8 @@ rồi nắm tay nhau đi qua năm tháng.</p>
   }
 
   /* ---------- Hiệu ứng & phần (bảng sửa ẩn): d.tuy {tat:[…tắt], bat:[…bật thêm], td:{tiêu đề}}, d.tho {1..4}, d.ghi_them ---------- */
+  /* tuy.bat "cr_truoc": tên chú rể đứng trước (Tín & Lài) — mặc định cô dâu trước */
+  function hai(d){ d = d || {}; return tuyCua(d).bat.cr_truoc ? [d.ten_cr, d.ten_cd] : [d.ten_cd, d.ten_cr]; }
   function tuyCua(d){
     var t = (d && d.tuy) || {}, o = { tat: {}, bat: {}, td: t.td || {} };
     (t.tat || []).forEach(function(k){ o.tat[k] = 1; });
@@ -1795,7 +1797,7 @@ rồi nắm tay nhau đi qua năm tháng.</p>
   }
 
   /* ---------- thiệp riêng: gửi qua Zalo khi kho chưa dùng được ---------- */
-  function tenHaiBen(){ var D = CUR || {}; return (D.ten_cd || '') + ' & ' + (D.ten_cr || ''); }
+  function tenHaiBen(){ var D = CUR || {}, h = hai(D); return (h[0] || '') + ' & ' + (h[1] || ''); }
   function tinRsvp(name, yes, n, note){
     return 'Xác nhận dự đám cưới ' + tenHaiBen() + '\nKhách: ' + name + '\n' +
       (yes ? ('Sẽ đến chung vui — ' + (n === '5' ? '5 người trở lên' : n + ' người')) : 'Rất tiếc không đến được') +
