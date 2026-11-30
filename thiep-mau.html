@@ -903,7 +903,7 @@ rồi nắm tay nhau đi qua năm tháng.</p>
 
 <script>
 (function(){
-  var API = 'https://script.google.com/macros/s/AKfycbzAj5yypldwU4LkYPVviHGq0QHxWSw2QE9RwP7IGMJwgItFBShJ4B74fzmdqgGHKWF7/exec';
+  var API = 'https://script.google.com/macros/s/AKfycbynKRQ9o-GlM0ssHLddp6gRn7BNjQqqNLA7TQMlJLlx0QpkRMJWnRomF7z6UTZ3XJa8/exec';
   var PREVIEW = !!window.__PREVIEW__;            // dữ liệu mẫu + không gửi gì lên Sheet
   var SANDBOX = PREVIEW && !window.__SITE_DEMO__; // xem trong Artifact: không gọi được YouTube/VietQR/Maps
   /* THIỆP RIÊNG từng cặp (thiep/<mã>/index.html, tạo bằng .github/thiep/tao_thiep.py): dữ liệu mã hoá nằm ngay trong trang,
@@ -1032,7 +1032,7 @@ rồi nắm tay nhau đi qua năm tháng.</p>
     if (!ENC) { KHO = false; kiemKho.p = Promise.resolve(null); return kiemKho.p; }
     var ctl = window.AbortController ? new AbortController() : null;
     var hen = setTimeout(function(){ if (ctl) ctl.abort(); }, 9000);
-    kiemKho.p = fetch(API + '?action=thiep_loichuc&c=' + encodeURIComponent(slug), ctl ? { signal: ctl.signal } : {})
+    kiemKho.p = fetch(API + '?action=thiep_loichuc&ma=' + encodeURIComponent(slug), ctl ? { signal: ctl.signal } : {})
       .then(function(r){ return r.json(); })
       .then(function(j){ clearTimeout(hen); KHO = !!(j && j.ok && j.action === 'thiep_loichuc'); return KHO ? j : null; })
       .catch(function(){ clearTimeout(hen); KHO = false; return null; });
@@ -1446,7 +1446,7 @@ rồi nắm tay nhau đi qua năm tháng.</p>
     $('barHeart').addEventListener('click', function(){
       hearts++; $('heartN').textContent = String(hearts);
       burstHearts($('barHeart'));
-      if (ENC) { if (KHO) post({ action:'thiep_heart', c: slug }).catch(function(){}); }
+      if (ENC) { if (KHO) post({ action:'thiep_heart', ma: slug }).catch(function(){}); }
       else post({ action:'heart', slug: slug }).catch(function(){});
     });
     /* thiệp riêng: lấy lời chúc + số tim từ kho; kho chưa bật thì chuyển sang gửi Zalo */
@@ -1756,7 +1756,7 @@ rồi nắm tay nhau đi qua năm tháng.</p>
       if (ENC) {
         kiemKho().then(function(){
           if (!KHO) throw 0;
-          return post({ action:'thiep_rsvp', c: slug, ten: name, thamdu: yes?'Co':'Khong', songuoi: n, loinhan: note });
+          return post({ action:'thiep_rsvp', ma: slug, ten: name, thamdu: yes?'Co':'Khong', songuoi: n, loinhan: note });
         }).then(function(r){ if (!(r && r.ok)) throw 0; moLai(); xongRsvp(name, yes, n); })
           .catch(function(){ moLai(); moZalo('rsvp', tinRsvp(name, yes, n, note)); });
         return;
@@ -1783,7 +1783,7 @@ rồi nắm tay nhau đi qua năm tháng.</p>
         kiemKho().then(function(){
           if (!KHO) throw 0;
           return MA.maHoa(KHOA, JSON.stringify({ ten: name || 'Khách mời', loi: txt.slice(0, 1000) }))
-            .then(function(x){ return post({ action:'thiep_wish', c: slug, e: x.iv + '.' + x.ct }); });
+            .then(function(x){ return post({ action:'thiep_wish', ma: slug, e: x.iv + '.' + x.ct }); });
         }).then(function(r){ if (!(r && r.ok)) throw 0; btn.disabled = false; themLoiChuc(name, txt); })
           .catch(function(){ btn.disabled = false; moZalo('wish', tinChuc(name, txt)); });
         return;
